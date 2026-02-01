@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --text: #333;
+            --text-light: #7f8c8d;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            line-height: 1.6;
+            color: var(--text);
+            background-color: #f9f9f9;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background-color: var(--secondary);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background-color: #2980b9;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+        }
+        
+        .btn-accent:hover {
+            background-color: #c0392b;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--secondary);
+            color: var(--secondary);
+        }
+        
+        .btn-outline:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-small {
+            padding: 8px 16px;
+            font-size: 0.9rem;
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+            font-size: 2.5rem;
+            color: var(--primary);
+            position: relative;
+        }
+        
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 15px auto;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+        
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--secondary);
+        }
+        
+        .mobile-menu {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* Page Header */
+        .page-header {
+            background: linear-gradient(rgba(44, 62, 80, 0.8), rgba(44, 62, 80, 0.8)), url('https://images.unsplash.com/photo-1486312338219-ce68d2c6f44d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1472&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 150px 0 80px;
+            margin-top: 70px;
+        }
+        
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .page-header p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .breadcrumb {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            margin-top: 20px;
+        }
+        
+        .breadcrumb li {
+            margin: 0 10px;
+            font-size: 1.1rem;
+        }
+        
+        .breadcrumb li:not(:last-child):after {
+            content: '>';
+            margin-left: 10px;
+        }
+        
+        .breadcrumb a {
+            color: white;
+            text-decoration: none;
+        }
+        
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+        
+        /* Resources Navigation */
+        .resources-nav {
+            background-color: white;
+            padding: 30px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 70px;
+            z-index: 100;
+        }
+        
+        .resources-nav-buttons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+        
+        .resources-nav-btn {
+            padding: 12px 24px;
+            background-color: var(--light);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .resources-nav-btn.active, .resources-nav-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        /* Blog/Articles Section */
+        .blog {
+            background-color: white;
+        }
+        
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .blog-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .blog-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .blog-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .blog-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .blog-card:hover .blog-image img {
+            transform: scale(1.1);
+        }
+        
+        .blog-content {
+            padding: 25px;
+        }
+        
+        .blog-category {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .blog-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+        
+        .blog-meta {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .blog-meta i {
+            color: var(--secondary);
+        }
+        
+        .blog-excerpt {
+            margin-bottom: 20px;
+        }
+        
+        .blog-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .blog-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 5px;
+        }
+        
+        .blog-tag {
+            background-color: #e0e0e0;
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* E-learning Section */
+        .e-learning {
+            background-color: var(--light);
+        }
+        
+        .learning-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .learning-category {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .learning-category:hover {
+            transform: translateY(-10px);
+        }
+        
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--secondary);
+            font-size: 2rem;
+        }
+        
+        .learning-category h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .learning-category p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .learning-materials {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .material-card {
+            background-color: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .material-header {
+            padding: 20px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .material-icon {
+            width: 50px;
+            height: 50px;
+            background-color: var(--light);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+        
+        .material-info h4 {
+            margin-bottom: 5px;
+            color: var(--primary);
+        }
+        
+        .material-info p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .material-content {
+            padding: 20px;
+        }
+        
+        .material-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .material-details span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .material-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        /* Webinars Section */
+        .webinars {
+            background-color: white;
+        }
+        
+        .webinar-filters {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 40px;
+        }
+        
+        .webinar-filter {
+            padding: 10px 20px;
+            background-color: var(--light);
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .webinar-filter.active, .webinar-filter:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .webinars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .webinar-card {
+            background-color: var(--light);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .webinar-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .webinar-image {
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .webinar-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .webinar-live {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background-color: var(--accent);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+        
+        .webinar-date {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background-color: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+        
+        .webinar-content {
+            padding: 25px;
+        }
+        
+        .webinar-content h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .webinar-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 15px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        .webinar-meta span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .webinar-meta i {
+            color: var(--secondary);
+        }
+        
+        .webinar-speaker {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .speaker-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        
+        .speaker-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .speaker-info h4 {
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+        
+        .speaker-info p {
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        
+        /* Downloads Section */
+        .downloads {
+            background-color: var(--light);
+        }
+        
+        .downloads-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+        
+        .download-card {
+            background-color: white;
+            border-radius: 8px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .download-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .download-icon {
+            width: 70px;
+            height: 70px;
+            background-color: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            color: var(--secondary);
+            font-size: 1.8rem;
+        }
+        
+        .download-card h3 {
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .download-card p {
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+        
+        .download-info {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+        
+        /* Newsletter Section */
+        .newsletter {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            text-align: center;
+            padding: 80px 0;
+        }
+        
+        .newsletter h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .newsletter p {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+        }
+        
+        .newsletter-form {
+            display: flex;
+            max-width: 500px;
+            margin: 0 auto;
+            gap: 10px;
+        }
+        
+        .newsletter-input {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        /* CTA Section */
+        .cta {
+            background-color: white;
+            text-align: center;
+            padding: 100px 0;
+        }
+        
+        .cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .cta p {
+            max-width: 700px;
+            margin: 0 auto 40px;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-column h3 {
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--secondary);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .blog-grid, .webinars-grid, .downloads-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            .nav-links {
+                display: flex;
+                position: absolute;
+                top: 70px;
+                left: 0;
+                width: 0%;
+                overflow: hidden;
+                background-color: white;
+                flex-direction: column;
+                padding: 0px;
+                align-items: center;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+                transition: 0.5s ease;
+            }
+            
+            .nav-links.active {
+                display: flex;
+                padding: 20px;
+                width: 100%;
+            }
+            
+            .nav-links li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu {
+                display: block;
+            }
+            
+            .page-header h1 {
+                font-size: 2rem;
+            }
+            
+            .cta-buttons, .material-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .resources-nav-buttons, .webinar-filters {
+                gap: 10px;
+            }
+            
+            .resources-nav-btn, .webinar-filter {
+                padding: 8px 15px;
+                font-size: 0.9rem;
+            }
+            
+            .newsletter-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="index.html" class="logo">YG<span>Channel</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="programs.html">Programs</a></li>
+                    <li><a href="get-involved.html">Get Involved</a></li>
+                    <li><a href="events.html">Events</a></li>
+                    <li><a href="resources.html" class="active">Resources</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li><a href="donate.html" class="btn btn-accent">Donate</a></li>
+                </ul>
+                <div class="mobile-menu">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>Resources</h1>
+            <p>Access our library of articles, learning materials, webinars, and downloads to support your personal and professional growth.</p>
+            <ul class="breadcrumb">
+                <li><a href="index.html">Home</a></li>
+                <li>Resources</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Resources Navigation -->
+    <section class="resources-nav">
+        <div class="container">
+            <div class="resources-nav-buttons">
+                <button class="resources-nav-btn active" data-section="blog">
+                    <i class="fas fa-newspaper"></i> Blog & Articles
+                </button>
+                <button class="resources-nav-btn" data-section="e-learning">
+                    <i class="fas fa-graduation-cap"></i> E-Learning
+                </button>
+                <button class="resources-nav-btn" data-section="webinars">
+                    <i class="fas fa-video"></i> Webinars
+                </button>
+                <button class="resources-nav-btn" data-section="downloads">
+                    <i class="fas fa-download"></i> Downloads
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog/Articles Section -->
+    <section id="blog" class="section blog">
+        <div class="container">
+            <h2 class="section-title">Latest Articles & Blog Posts</h2>
+            <div class="blog-grid">
+                <!-- Article 1 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" alt="Youth Leadership">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Leadership</span>
+                        <h3>5 Essential Leadership Skills for Young Professionals</h3>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 15, 2023</span>
+                            <span><i class="far fa-clock"></i> 5 min read</span>
+                        </div>
+                        <p class="blog-excerpt">Discover the key leadership competencies that will set you apart in your career and personal life.</p>
+                        <div class="blog-actions">
+                            <a href="#" class="btn btn-small">Read More</a>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Leadership</span>
+                                <span class="blog-tag">Career</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 2 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1551836026-d5c8cbf7e65a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Mental Wellness">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Wellness</span>
+                        <h3>Managing Stress and Anxiety as a Student</h3>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 8, 2023</span>
+                            <span><i class="far fa-clock"></i> 7 min read</span>
+                        </div>
+                        <p class="blog-excerpt">Practical strategies to maintain mental health while balancing academic and personal responsibilities.</p>
+                        <div class="blog-actions">
+                            <a href="#" class="btn btn-small">Read More</a>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Mental Health</span>
+                                <span class="blog-tag">Students</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Article 3 -->
+                <div class="blog-card">
+                    <div class="blog-image">
+                        <img src="https://images.unsplash.com/photo-1553877522-43269d4ea984?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Career Planning">
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Career</span>
+                        <h3>How to Build a Career Development Plan That Works</h3>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar"></i> Oct 1, 2023</span>
+                            <span><i class="far fa-clock"></i> 8 min read</span>
+                        </div>
+                        <p class="blog-excerpt">A step-by-step guide to creating a personalized career roadmap that aligns with your goals and values.</p>
+                        <div class="blog-actions">
+                            <a href="#" class="btn btn-small">Read More</a>
+                            <div class="blog-tags">
+                                <span class="blog-tag">Career</span>
+                                <span class="blog-tag">Planning</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div style="text-align: center;">
+                <a href="#" class="btn">View All Articles</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-learning Section -->
+    <section id="e-learning" class="section e-learning" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">E-Learning Materials</h2>
+            
+            <div class="learning-categories">
+                <div class="learning-category">
+                    <div class="category-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Leadership Development</h3>
+                    <p>Courses and materials to help you develop essential leadership skills.</p>
+                    <a href="#" class="btn btn-small">Explore</a>
+                </div>
+                <div class="learning-category">
+                    <div class="category-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3>Career Skills</h3>
+                    <p>Resources to prepare you for the workplace and career advancement.</p>
+                    <a href="#" class="btn btn-small">Explore</a>
+                </div>
+                <div class="learning-category">
+                    <div class="category-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <h3>Personal Development</h3>
+                    <p>Materials focused on mental wellness, communication, and life skills.</p>
+                    <a href="#" class="btn btn-small">Explore</a>
+                </div>
+            </div>
+            
+            <h3 style="text-align: center; margin: 60px 0 40px; color: var(--primary);">Featured Learning Materials</h3>
+            <div class="learning-materials">
+                <div class="material-card">
+                    <div class="material-header">
+                        <div class="material-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="material-info">
+                            <h4>Effective Communication Guide</h4>
+                            <p>PDF Workbook</p>
+                        </div>
+                    </div>
+                    <div class="material-content">
+                        <p>A comprehensive guide to improving your communication skills in personal and professional settings.</p>
+                        <div class="material-details">
+                            <span><i class="far fa-file"></i> 25 pages</span>
+                            <span><i class="far fa-clock"></i> 2 hours</span>
+                        </div>
+                        <div class="material-actions">
+                            <a href="#" class="btn btn-small">Download</a>
+                            <a href="#" class="btn btn-outline btn-small">Preview</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-header">
+                        <div class="material-icon">
+                            <i class="fas fa-video"></i>
+                        </div>
+                        <div class="material-info">
+                            <h4>Public Speaking Masterclass</h4>
+                            <p>Video Course</p>
+                        </div>
+                    </div>
+                    <div class="material-content">
+                        <p>Overcome stage fright and deliver compelling presentations with confidence.</p>
+                        <div class="material-details">
+                            <span><i class="fas fa-play-circle"></i> 12 videos</span>
+                            <span><i class="far fa-clock"></i> 3 hours</span>
+                        </div>
+                        <div class="material-actions">
+                            <a href="#" class="btn btn-small">Start Course</a>
+                            <a href="#" class="btn btn-outline btn-small">Preview</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="material-card">
+                    <div class="material-header">
+                        <div class="material-icon">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="material-info">
+                            <h4>Goal Setting Worksheet</h4>
+                            <p>Interactive PDF</p>
+                        </div>
+                    </div>
+                    <div class="material-content">
+                        <p>A practical worksheet to help you set and achieve meaningful personal and professional goals.</p>
+                        <div class="material-details">
+                            <span><i class="far fa-file"></i> 15 pages</span>
+                            <span><i class="far fa-clock"></i> 1 hour</span>
+                        </div>
+                        <div class="material-actions">
+                            <a href="#" class="btn btn-small">Download</a>
+                            <a href="#" class="btn btn-outline btn-small">Preview</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Webinars Section -->
+    <section id="webinars" class="section webinars" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Webinars & Virtual Events</h2>
+            
+            <div class="webinar-filters">
+                <button class="webinar-filter active" data-filter="all">All Webinars</button>
+                <button class="webinar-filter" data-filter="upcoming">Upcoming</button>
+                <button class="webinar-filter" data-filter="recorded">Recorded</button>
+                <button class="webinar-filter" data-filter="live">Live Now</button>
+            </div>
+            
+            <div class="webinars-grid">
+                <!-- Webinar 1 -->
+                <div class="webinar-card" data-category="upcoming">
+                    <div class="webinar-image">
+                        <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e4?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Career Planning Webinar">
+                        <div class="webinar-date">Oct 25, 2023 | 6:00 PM EST</div>
+                    </div>
+                    <div class="webinar-content">
+                        <h3>Career Planning for Recent Graduates</h3>
+                        <div class="webinar-meta">
+                            <span><i class="far fa-clock"></i> 60 minutes</span>
+                            <span><i class="fas fa-users"></i> Interactive</span>
+                        </div>
+                        <p>Learn how to navigate the job market and make strategic career decisions after graduation.</p>
+                        <div class="webinar-speaker">
+                            <div class="speaker-avatar">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Speaker">
+                            </div>
+                            <div class="speaker-info">
+                                <h4>Michael Johnson</h4>
+                                <p>Career Coach</p>
+                            </div>
+                        </div>
+                        <a href="#" class="btn">Register Now</a>
+                    </div>
+                </div>
+                
+                <!-- Webinar 2 -->
+                <div class="webinar-card" data-category="recorded">
+                    <div class="webinar-image">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Networking Webinar">
+                        <div class="webinar-date">Recorded: Sep 18, 2023</div>
+                    </div>
+                    <div class="webinar-content">
+                        <h3>Mastering Professional Networking</h3>
+                        <div class="webinar-meta">
+                            <span><i class="far fa-clock"></i> 45 minutes</span>
+                            <span><i class="fas fa-play-circle"></i> Recorded</span>
+                        </div>
+                        <p>Effective strategies for building meaningful professional relationships both online and in person.</p>
+                        <div class="webinar-speaker">
+                            <div class="speaker-avatar">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Speaker">
+                            </div>
+                            <div class="speaker-info">
+                                <h4>Sarah Williams</h4>
+                                <p>Networking Expert</p>
+                            </div>
+                        </div>
+                        <a href="#" class="btn">Watch Recording</a>
+                    </div>
+                </div>
+                
+                <!-- Webinar 3 -->
+                <div class="webinar-card" data-category="live">
+                    <div class="webinar-image">
+                        <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Financial Literacy Webinar">
+                        <div class="webinar-live">LIVE</div>
+                        <div class="webinar-date">Now Streaming</div>
+                    </div>
+                    <div class="webinar-content">
+                        <h3>Financial Literacy for Young Adults</h3>
+                        <div class="webinar-meta">
+                            <span><i class="far fa-clock"></i> 90 minutes</span>
+                            <span><i class="fas fa-broadcast-tower"></i> Live Now</span>
+                        </div>
+                        <p>Essential money management skills including budgeting, saving, and understanding credit.</p>
+                        <div class="webinar-speaker">
+                            <div class="speaker-avatar">
+                                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=687&q=80" alt="Speaker">
+                            </div>
+                            <div class="speaker-info">
+                                <h4>David Chen</h4>
+                                <p>Financial Advisor</p>
+                            </div>
+                        </div>
+                        <a href="#" class="btn btn-accent">Join Live</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Downloads Section -->
+    <section id="downloads" class="section downloads" style="display: none;">
+        <div class="container">
+            <h2 class="section-title">Free Downloads</h2>
+            <div class="downloads-grid">
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <h3>Resume Template Pack</h3>
+                    <p>Professional resume templates designed to help you stand out to employers.</p>
+                    <a href="#" class="btn">Download</a>
+                    <div class="download-info">
+                        <span><i class="far fa-file"></i> PDF</span>
+                        <span><i class="fas fa-download"></i> 2.4 MB</span>
+                    </div>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h3>Personal Development Workbook</h3>
+                    <p>A comprehensive workbook with exercises for self-reflection and growth planning.</p>
+                    <a href="#" class="btn">Download</a>
+                    <div class="download-info">
+                        <span><i class="far fa-file"></i> PDF</span>
+                        <span><i class="fas fa-download"></i> 5.1 MB</span>
+                    </div>
+                </div>
+                
+                <div class="download-card">
+                    <div class="download-icon">
+                        <i class="fas fa-chart-pie"></i>
+                    </div>
+                    <h3>Budget Planning Worksheet</h3>
+                    <p>Tools and templates to help you create and maintain a personal budget.</p>
+                    <a href="#" class="btn">Download</a>
+                    <div class="download-info">
+                        <span><i class="far fa-file-excel"></i> Excel</span>
+                        <span><i class="fas fa-download"></i> 1.2 MB</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter Section -->
+    <section class="section newsletter">
+        <div class="container">
+            <h2>Stay Updated With New Resources</h2>
+            <p>Subscribe to our newsletter to receive the latest articles, learning materials, and webinar announcements directly in your inbox.</p>
+            <form class="newsletter-form">
+                <input type="email" class="newsletter-input" placeholder="Enter your email address" required>
+                <button type="submit" class="btn btn-accent">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta">
+        <div class="container">
+            <h2>Looking for Specific Resources?</h2>
+            <p>If you can't find what you're looking for or have suggestions for new resources, our team is here to help.</p>
+            <div class="cta-buttons">
+                <a href="contact.html" class="btn">Contact Our Team</a>
+                <a href="#" class="btn btn-outline">Suggest a Resource</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>YGChannel</h3>
+                    <p>Empowering youth to become the best version of themselves through mentorship, education, and community engagement.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="programs.html">Programs</a></li>
+                        <li><a href="events.html">Events</a></li>
+                        <li><a href="resources.html">Resources</a></li>
+                        <li><a href="gallery.html">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Get Involved</h3>
+                    <ul class="footer-links">
+                        <li><a href="get-involved.html">Volunteer</a></li>
+                        <li><a href="get-involved.html">Become a Mentor</a></li>
+                        <li><a href="get-involved.html">Partner With Us</a></li>
+                        <li><a href="donate.html">Donate</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> 123 Inspiration Street, City</li>
+                        <li><i class="fas fa-phone"></i> (123) 456-7890</li>
+                        <li><i class="fas fa-envelope"></i> info@inspirenext.org</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2025 YGChannel. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        document.querySelector('.mobile-menu').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+        });
+
+        // Resources Navigation
+        const resourcesNavBtns = document.querySelectorAll('.resources-nav-btn');
+        const resourceSections = document.querySelectorAll('#blog, #e-learning, #webinars, #downloads');
+        
+        resourcesNavBtns.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                resourcesNavBtns.forEach(btn => btn.classList.remove('active'));
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                const targetSection = this.getAttribute('data-section');
+                
+                // Hide all sections
+                resourceSections.forEach(section => {
+                    section.style.display = 'none';
+                });
+                
+                // Show target section
+                document.getElementById(targetSection).style.display = 'block';
+                
+                // Scroll to section
+                document.getElementById(targetSection).scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Webinar Filtering
+        const webinarFilters = document.querySelectorAll('.webinar-filter');
+        const webinarCards = document.querySelectorAll('.webinar-card');
+        
+        webinarFilters.forEach(filter => {
+            filter.addEventListener('click', function() {
+                // Remove active class from all filters
+                webinarFilters.forEach(f => f.classList.remove('active'));
+                // Add active class to clicked filter
+                this.classList.add('active');
+                
+                const filterValue = this.getAttribute('data-filter');
+                
+                webinarCards.forEach(card => {
+                    const categories = card.getAttribute('data-category');
+                    if (filterValue === 'all' || categories.includes(filterValue)) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                    
+                    // Close mobile menu if open
+                    document.querySelector('.nav-links').classList.remove('active');
+                }
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('header');
+            if(window.scrollY > 100) {
+                header.style.boxShadow = '0 5px 15px rgba(0,0,0,0.1)';
+            } else {
+                header.style.boxShadow = '0 2px 10px rgba(0,0,0,0.1)';
+            }
+        });
+
+        // Resource card hover effect enhancement
+        document.querySelectorAll('.blog-card, .learning-category, .webinar-card, .download-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0)';
+            });
+        });
+
+        // Newsletter form submission
+        document.querySelector('.newsletter-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = this.querySelector('.newsletter-input').value;
+            alert(`Thank you for subscribing with ${email}! You'll receive our next newsletter soon.`);
+            this.reset();
+        });
+    </script>
+</body>
+</html>
